@@ -1,3 +1,13 @@
 # CO2 Measuring Device with drift control For IEEE IMS student contest
 This project  builds a specific  CO2 Measuring Device wich uses an ulterior sensor as a dummy for drift control in order to achieve higher measurement accuracy. 
 the instrument combines remote sensing with reliable performace without the typical errors in the 
+
+
+## GitHub Repository & Team Contributions
+
+
+Project responsibilities were divided among the team members as follows:
+
+* **Oleg Petryshyn** — System architecture, hardware engineering, and PCB design
+* **Daria Polidoro** — 3D CAD modeling and mechanical design of the enclosure and filter cartridge
+* **Riccardo Sbardelatti** — Embedded firmware programming and digital signal processing
