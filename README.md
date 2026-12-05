@@ -12,6 +12,14 @@ The system integrates sensing electronics and communication interfaces into a co
 * **Custom hardware:** Integrates the sensors and supporting electronics on a purpose-designed PCB.
 * **Mechanical integration:** Uses a 3D-designed enclosure and filter cartridge to support and protect the sensing system.
 
+## PCB Project Choices
+
+The electronics use a two-board architecture: a **Power Module** and a **Data Acquisition Module**, connected by a full-featured USB-C cable. Separating the boards keeps heat-generating power components away from the CO₂ sensors and makes each module easier to test and maintain.
+
+* **Data Acquisition Module:** An ESP32-C6 interfaces with two SCD41 sensors on separate I²C buses because both sensors use the same fixed address. The OLED display shares one bus with a sensor. A ferrite-bead π filter and an AP7361C low-dropout regulator provide a cleaner 3.3 V rail for the sensors and logic.
+* **Power Module:** A protected 18650 cell, TP4056 charger, battery-protection circuitry, and TPS61023 boost converter provide battery-powered 5 V output. A USB-C port supports charging and connection to the acquisition board; the design includes role management, ESD protection, and battery/fault telemetry.
+* **Modularity and serviceability:** The two-board layout supports independent testing and upgrades. A replaceable 18650 cell and accessible battery connection simplify maintenance and current measurements.
+* **Design trade-offs:** The two-board approach and additional filtering prioritize sensor stability and modularity, at the cost of more components and a USB-C interconnect compared with a single-board design.
 
 
 
